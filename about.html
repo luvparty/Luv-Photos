@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>About · LUV</title>
+<meta name="description" content="LUV Not Love. An independent party brand from Breda, for the internationals who chose this city.">
+<meta property="og:title" content="About · LUV">
+<meta property="og:description" content="LUV Not Love. Themed nights for internationals in Breda.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B53A2D">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:site_name" content="LUV">
+<meta property="og:image" content="https://luvparty.nl/photos/thumbs/LUV_250326%20(27).jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Inter:wght@400;600;700;800&family=Shrikhand&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="assets/css/luv.css">
+</head>
+<body data-page="about">
+
+<main id="main">
+
+  <header class="about-hero">
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
+    <p class="kicker" data-reveal>About</p>
+    <h1 style="margin:10px 0 0"><span class="logo" role="img" aria-label="LUV" data-reveal="pop"></span></h1>
+    <div><span class="not" data-reveal>Not Love.</span></div>
+    <p class="lead" data-reveal>An independent party brand from Breda. Themed, music-led nights for the internationals who chose this city, and for everyone who goes out with them.</p>
+  </header>
+
+  <section class="section film" id="film">
+    <p class="kicker" data-reveal style="margin-bottom:30px">The LUV story</p>
+    <p data-reveal>International.</p>
+    <p data-reveal>Expat.</p>
+    <p data-reveal>Number.</p>
+    <p data-reveal>Person.</p>
+    <p data-reveal style="color:var(--accent)">No. You're you.</p>
+    <p class="quiet" data-reveal>In Breda. Not just a city, but a feeling. A place you discovered, chose, lived in. A place where you laugh, cry, study and dance. Where friends slowly turn into family.</p>
+    <p class="strike" data-reveal><span>Love…</span> no wait…</p>
+    <p data-reveal style="font-family:var(--display);font-weight:400;color:var(--accent);font-size:clamp(60px,12vw,170px)">LUV.</p>
+    <p class="quiet" data-reveal>Not the big, scary kind. The kind that makes you feel warm, cared for, wanted… and free.</p>
+    <p data-reveal>We want you to LUV without needing to “love.”</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mqA"></div></div>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="big" data-reveal>WHAT MAKES A LUV NIGHT.</h2>
+      <p data-reveal>Every night is built by hand, from the idea to the poster to the balloons on the ceiling.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal><h3>A real theme.</h3><p>Every night gets its own idea and its own look. Girly Pop, Rihanna vs Beyoncé, Halloween. Never just another party.</p></div>
+      <div class="step" data-reveal style="transition-delay:.08s"><h3>The room is part of it.</h3><p>Balloons from the ceiling, posters on every wall, lyrics on the TVs. Decorations big enough that you want a photo with them.</p></div>
+      <div class="step" data-reveal style="transition-delay:.16s"><h3>Songs you know.</h3><p>Pop anthems, international hits and throwbacks. The songs you scream in your bathroom, even louder on the dancefloor.</p></div>
+      <div class="step" data-reveal style="transition-delay:.24s"><h3>Come as you are.</h3><p>Bring your besties or come on your own. Everyone is welcome, and everyone should feel safe.</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <p class="kicker" data-reveal>Where you find us</p>
+    <div class="venues" style="margin-top:20px">
+      <div class="venue" data-reveal><h3>Café Hardt</h3><p>Our home for themed nights.<br>Small, cosy, always full.</p></div>
+      <div class="venue" data-reveal><h3>Club Baron</h3><p>Where we go big.<br>Real club, all night long.</p></div>
+      <div class="venue" data-reveal><h3>Café Bruxxels</h3><p>Where it all started.<br>January 2026.</p></div>
+    </div>
+  </section>
+
+  <section class="section film" style="padding-top:0">
+    <p class="kicker" data-reveal>What we stand for</p>
+    <div class="values" data-reveal>
+      <span>Fun.</span><span>All-inclusive.</span><span>Safe.</span><span>Thoughtful.</span><span>Creative.</span>
+    </div>
+  </section>
+
+  <section class="section split" style="padding-top:0">
+    <div>
+      <h2 class="big" data-reveal>TELL A FRIEND TO TELL A FRIEND.</h2>
+      <p data-reveal>And we'll see you soon. Team LUV x</p>
+      <p data-reveal style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn solid" href="index.html#next">Next night <span class="arrow">↗</span></a>
+        <a class="btn" href="events.html">See the photos</a>
+      </p>
+    </div>
+    <div class="collage" id="aboutCollage2" data-reveal="pop"></div>
+  </section>
+
+</main>
+
+<script src="assets/js/events.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  const D = window.LUV, K = window.LUVKit;
+  const mq = D.marquee.map(t => `<span>${K.esc(t)}</span>`).join("");
+  K.$("#mqA").innerHTML = mq + mq;
+
+  // numbers that update themselves from events.js
+  const nights = D.events.length;
+  const venues = new Set(D.events.map(e => (e.venue || "").split(",")[0].trim()).filter(Boolean)).size;
+  const sold = D.events.filter(e => e.soldOut).length;
+  const pics = D.events.reduce((s, e) => s + K.photoList(e).length, 0);
+  const facts = [[nights, "LUV nights so far"], [sold, "sold-out nights"], [venues, "venues in Breda"], [pics, "photos to find yourself in"]];
+  K.$("#facts").innerHTML = facts.map(([n, t], i) => `<div class="fact" data-reveal style="transition-delay:${i * 80}ms"><b data-count="${n}">0</b><span>${t}</span></div>`).join("");
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, to = +el.dataset.count, t0 = performance.now(), dur = K.reduce ? 1 : 1400;
+    (function step(t) { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+  }), { threshold: .5 });
+  K.$$("[data-count]").forEach(el => io.observe(el));
+
+  // floating photos in the header + collage
+  const pool = [];
+  K.past().forEach(ev => K.photoList(ev).forEach(p => pool.push(p)));
+  pool.sort(() => Math.random() - .5);
+  const spots = [[62, 14, -8], [80, 46, 7], [58, 62, -3], [86, 8, 10]];
+  const fl = K.$("#floaters");
+  fl.innerHTML = pool.slice(0, 4).map((p, i) => `<img src="${K.esc(p.thumb)}" alt="" style="left:${spots[i][0]}%;top:${spots[i][1]}%;transform:rotate(${spots[i][2]}deg)">`).join("");
+  if (innerWidth < 760) { fl.style.opacity = ".9"; spots[0] = [64, 8, -8]; spots[1] = [40, 3, 6]; K.$$("img", fl).forEach((im, i) => { if (spots[i]) { im.style.left = spots[i][0] + "%"; im.style.top = spots[i][1] + "%"; } }); }
+  if (!K.reduce) addEventListener("scroll", () => {
+    K.$$("img", fl).forEach((im, i) => { im.style.transform = `translateY(${-scrollY * (.15 + i * .08)}px) rotate(${spots[i][2] + scrollY * .01 * (i % 2 ? 1 : -1)}deg)`; });
+  }, { passive: true });
+  K.$("#aboutCollage2").innerHTML = pool.slice(4, 6).map(p => `<img src="${K.esc(p.thumb)}" alt="" loading="lazy">`).join("");
+  K.observe(document);
+})();
+</script>
+</body>
+</html>
