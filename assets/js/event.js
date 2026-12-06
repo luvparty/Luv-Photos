@@ -26,17 +26,27 @@
   const slug = ev.id;
 
   /* ---------- hero ---------- */
-  const three = photos.length ? [photos.find(p => p.n === ev.photos.cover) || photos[0], photos[Math.floor(photos.length / 3)], photos[Math.floor(photos.length * 2 / 3)]].filter(Boolean) : [];
-  const stack = three.length >= 3
-    ? three.map((p, i) => `<figure class="print"><img src="${esc(p.thumb)}" alt=""><span class="stamp">${stampDate(ev.date)}</span><figcaption>${["the plot.", "besties", "luv x"][i]}</figcaption></figure>`).join("")
-    : `<div class="poster-tile"><span class="logo"></span><b>${esc(ev.title)}</b><small>${esc((ev.venue || "").toUpperCase())}</small></div>`;
+  // top of the page: the poster + two photos, like prints on a table
+  const byN = n => photos.find(p => p.n === n);
+  const picks = photos.length ? [byN(ev.photos.cover) || photos[0], ...((ev.photos.picks || []).map(byN)), photos[Math.floor(photos.length / 3)], photos[Math.floor(photos.length * 2 / 3)]].filter(Boolean) : [];
+  const uniq = [...new Map(picks.map(p => [p.n, p])).values()];
+  // two polaroids behind, the poster in front
+  const items = [];
+  uniq.slice(0, ev.poster ? 2 : 3).forEach(p => items.push(`<figure class="print"><img src="${esc(p.thumb)}" alt=""><span class="stamp">${stampDate(ev.date)}</span><figcaption>${esc(ev.title.toLowerCase())}</figcaption></figure>`));
+  if (ev.poster) items.push(`<figure class="print poster-print"><img src="${esc(ev.poster)}" alt="${esc(ev.title)} poster"></figure>`);
+  const three = items;
+  const stack = items.length >= 3
+    ? items.join("")
+    : items.length
+      ? `<figure class="print poster-print solo">${items[items.length - 1].replace(/^<figure[^>]*>|<\/figure>$/g, "")}</figure>`
+      : `<div class="poster-tile"><span class="logo"></span><b>${esc(ev.title)}</b><small>${esc((ev.venue || "").toUpperCase())}</small></div>`;
 
   hero.style.cssText = colorVars(ev.colors);
   hero.innerHTML = `
     <span class="ed" aria-hidden="true">${esc(ev.edition)}</span>
     ${ev.soldOut ? `<span class="sold">${esc(ev.soldOut)}</span>` : ""}
     <div style="position:relative;z-index:2">
-      <p class="kicker" data-reveal><a href="events.html" style="text-decoration:none">← Past nights</a> &nbsp;·&nbsp; Edition Nº ${esc(ev.edition)}</p>
+      <p class="kicker" data-reveal><a href="events.html" style="text-decoration:none">← All events</a> &nbsp;·&nbsp; E${esc(ev.edition)}</p>
       <h1>${ev.title.split(" ").map(w => `<span class="split-line" style="display:inline-block;margin-right:.2em"><span>${esc(w)}</span></span>`).join("")}</h1>
       ${ev.subtitle ? `<p class="subt" data-reveal>${esc(ev.subtitle)}</p>` : ""}
       <div class="meta" data-reveal>
@@ -59,6 +69,19 @@
     }, { passive: true });
   }
 
+  /* ---------- reel ---------- */
+  if (ev.reel) {
+    const reel = document.createElement("section");
+    reel.className = "section";
+    reel.style.paddingBottom = "0";
+    reel.innerHTML = `<div class="reel">
+        <div><p class="kicker" data-reveal>The reel</p><h2 class="big" data-reveal>WATCH THE NIGHT.</h2>
+        <p data-reveal><a class="btn" href="https://www.instagram.com/reel/${encodeURIComponent(ev.reel)}/" target="_blank" rel="noopener">Open on Instagram ↗</a></p></div>
+        <div class="frame" data-reveal="pop"><iframe src="https://www.instagram.com/reel/${encodeURIComponent(ev.reel)}/embed/" title="${esc(ev.title)} reel" loading="lazy" allowtransparency="true" allow="encrypted-media; picture-in-picture" scrolling="no"></iframe></div>
+      </div>`;
+    gal.before(reel);
+  }
+
   /* ---------- gallery ---------- */
   if (!photos.length) {
     gal.innerHTML = `<div class="empty-gal" data-reveal>
@@ -70,8 +93,7 @@
     gal.innerHTML = `
       <div class="gallery-head">
         <div>
-          <h2 class="big" data-reveal>FIND YOURSELF.</h2>
-          <span class="hint" data-reveal>Swipe! It's better than Tinder.</span>
+          <h2 class="big" data-reveal>CLICKS.</h2>
         </div>
         <div class="tools" data-reveal>
           <button class="btn" id="selBtn">Select photos</button>
@@ -81,7 +103,6 @@
       <div class="masonry" id="grid">
         ${photos.map((p, i) => `<figure class="ph" data-i="${i}" style="transition-delay:${(i % 4) * 60}ms">
             <img src="${esc(p.thumb)}" alt="Photo ${i + 1} from ${esc(ev.title)}" loading="lazy" decoding="async">
-            <span class="stamp">${stampDate(ev.date)}</span>
             <button class="dl" aria-label="Save photo ${i + 1}" data-dl="${i}">↓</button>
             <span class="check" aria-hidden="true">✓</span>
           </figure>`).join("")}

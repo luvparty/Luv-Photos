@@ -13,55 +13,58 @@
   const pool = [];
   past().forEach(ev => photoList(ev).forEach(p => pool.push({ ...p, ev })));
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const picks = shuffle([...pool]);
+  // the home page uses the chosen photos in events.js (homePhotos), otherwise random ones
+  const chosen = (D.homePhotos || []).map(h => ({ thumb: h.src, ev: K.findEvent(h.event) || { title: "", date: "" } }));
+  const picks = chosen.length >= 3 ? chosen : shuffle([...pool]);
 
-  /* hero: three "prints" that swap and move */
+  /* hero: three polaroids that swivel round */
   const prints = $("#heroPrints");
-  const notes = ["besties 💖", "the plot.", "no regrets", "too cute to stay home", "core memory", "luv x"];
   if (picks.length) {
     const three = picks.slice(0, 3);
     prints.innerHTML = three.map((p, i) => `
-      <figure class="print"><img src="${esc(p.thumb)}" alt=""><span class="stamp">${stampDate(p.ev.date)}</span><figcaption>${notes[i]}</figcaption></figure>`).join("") +
-      `<div class="sticker"><span>LUV<br>NOT<br>LOVE.</span></div>`;
+      <figure class="print s${i}"><img src="${esc(p.thumb)}" alt=""><span class="stamp">${stampDate(p.ev.date)}</span><figcaption>${esc(p.ev.title.toLowerCase())}</figcaption></figure>`).join("");
+    const cards = [...prints.querySelectorAll(".print")];
+    let slots = [0, 1, 2];          // slot of each card: 0 back-left, 1 back-right, 2 front
+    let next = 3;
 
-    // swap one photo every few seconds
-    let k = 3, slot = 0;
-    if (picks.length > 3 && !K.reduce) setInterval(() => {
-      const fig = prints.children[slot];
-      const img = fig.querySelector("img");
-      const p = picks[k % picks.length];
-      const pre = new Image();
-      pre.onload = () => {
-        fig.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s";
-        fig.style.opacity = "0";
-        setTimeout(() => {
-          img.src = p.thumb;
-          fig.querySelector(".stamp").textContent = stampDate(p.ev.date);
-          fig.querySelector("figcaption").textContent = notes[k % notes.length];
-          fig.style.opacity = "1";
-          k++;
-        }, 400);
-      };
-      pre.src = p.thumb;
-      slot = (slot + 1) % 3;
-    }, 3200);
+    // every few seconds: front → back-left → back-right → front
+    if (!K.reduce) setInterval(() => {
+      if (document.hidden) return;
+      slots = slots.map(s => (s + 1) % 3 === 0 ? 0 : s === 2 ? 0 : s + 1);
+      cards.forEach((c, i) => {
+        c.classList.remove("s0", "s1", "s2");
+        c.classList.add("s" + slots[i]);
+      });
+      // the card that just went to the back gets a new photo (when there are more than 3)
+      if (picks.length > 3) {
+        const back = cards[slots.indexOf(0)];
+        const p = picks[next % picks.length]; next++;
+        const pre = new Image();
+        pre.onload = () => setTimeout(() => {
+          back.classList.add("swap");
+          setTimeout(() => {
+            back.querySelector("img").src = p.thumb;
+            back.querySelector(".stamp").textContent = stampDate(p.ev.date);
+            back.querySelector("figcaption").textContent = p.ev.title.toLowerCase();
+            back.classList.remove("swap");
+          }, 300);
+        }, 900);
+        pre.src = p.thumb;
+      }
+    }, 3400);
 
-    // parallax with mouse + scroll
+    // the whole stack drifts a little with the mouse and scroll
     if (!K.reduce) {
-      const base = [-9, 7, -2];
       let mx = 0, my = 0;
       const apply = () => {
-        const s = Math.min(scrollY, 900) / 900;
-        [...prints.querySelectorAll(".print")].forEach((f, i) => {
-          const depth = (i + 1) * 10;
-          f.style.transform = `translate(${mx * depth}px, ${my * depth - s * depth * 6}px) rotate(${base[i] + mx * 3 * (i % 2 ? 1 : -1) + s * (i - 1) * 8}deg)`;
-        });
+        const sc = Math.min(scrollY, 900) / 900;
+        prints.style.transform = `translate(${mx * 18}px, ${my * 18 - sc * 60}px) rotate(${mx * 2}deg)`;
       };
       addEventListener("mousemove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; requestAnimationFrame(apply); }, { passive: true });
       addEventListener("scroll", () => requestAnimationFrame(apply), { passive: true });
     }
   } else {
-    prints.innerHTML = `<div class="sticker" style="position:relative;margin:auto;width:220px;height:220px;font-size:30px"><span>LUV<br>NOT<br>LOVE.</span></div>`;
+    prints.innerHTML = "";
   }
 
   /* next up */
@@ -83,14 +86,16 @@
       <article class="next" style="${colorVars(ev.colors)}" data-reveal>
         <span class="edition" aria-hidden="true">${esc(ev.edition || "")}</span>
         <div style="position:relative;z-index:1">
-          <p class="kicker">${ev.teaser ? "Edition" : "Edition Nº"} ${esc(ev.edition || "")}${ev.subtitle ? " · " + esc(ev.subtitle) : ""}</p>
+          <p class="kicker">E${esc(ev.edition || "")}${ev.subtitle ? " · " + esc(ev.subtitle) : ""}</p>
           <h3 class="display">${esc(ev.title)}</h3>
           ${meta}
           ${ev.lines ? `<div class="lines">${ev.lines.map(esc).join("<br>")}</div>` : ""}
           ${ev.text ? `<p style="max-width:32em;font-size:18px">${esc(ev.text)}</p>` : ""}
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
-            <a class="btn solid" href="${esc(ev.ticketUrl || D.tickets)}" data-tickets data-title="${esc(ev.teaser ? "Tickets" : ev.title)}" data-embed="${ev.embed === false ? "false" : "true"}">${ev.teaser ? "Ticket shop" : "Get tickets"} <span class="arrow">↗</span></a>
-            <a class="btn" href="${esc(D.instagram)}" target="_blank" rel="noopener">${ev.teaser ? "Follow for the drop" : "More on Instagram"}</a>
+            ${ev.teaser
+              ? `<a class="btn solid" href="${esc(D.instagram)}" target="_blank" rel="noopener">Follow <span class="arrow">↗</span></a>`
+              : `<a class="btn solid" href="${esc(ev.ticketUrl || D.tickets)}" data-tickets data-title="${esc(ev.title)}" data-embed="${ev.embed === false ? "false" : "true"}">Get tickets <span class="arrow">↗</span></a>
+            <a class="btn" href="${esc(D.instagram)}" target="_blank" rel="noopener">More on Instagram</a>`}
           </div>
         </div>
         <div class="side">${side}</div>
@@ -115,7 +120,7 @@
   $("#homeCards").innerHTML = list.map(renderCard).join("");
 
   /* about collage */
-  const col = picks.slice(3, 5);
+  const col = chosen.length >= 5 ? picks.slice(-2) : picks.slice(3, 5);
   $("#aboutCollage").innerHTML = col.map(p => `<img src="${esc(p.thumb)}" alt="" loading="lazy">`).join("");
 
   observe(document);

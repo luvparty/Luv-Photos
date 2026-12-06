@@ -14,11 +14,23 @@ The LUV website. Plain HTML, CSS and JavaScript, hosted free on GitHub Pages. No
 
 **You only ever edit `assets/js/events.js`.** Every page reads from it.
 
+## Uploading (use GitHub Desktop)
+
+The site has about 900 photo files, and github.com's web upload only takes 100 at a time. Use the free **GitHub Desktop** app instead:
+
+1. Install GitHub Desktop, sign in, and choose **Clone a repository** → `luvparty/Luv-Photos`.
+2. Copy everything from `luv-site` into the cloned folder (replace when asked).
+3. Delete the old `photos/full`, `photos/thumbs` and `style.css` from the cloned folder (no longer used).
+4. In GitHub Desktop: write a summary ("LUV website V2") → **Commit to main** → **Push origin**.
+
+Afterwards, small text changes can still be made on github.com with the pencil icon.
+
 ---
 
 ## Add photos from a party
 
-1. **Export two sizes** from Lightroom (or whatever you use):
+1. **Easiest:** put the party's photos in `Parties/<folder>/` on your Desktop and ask Claude to run `_tools/make_photos.py` (it makes both sizes and adds the logo when missing). Or by hand:
+   **Export two sizes** from Lightroom (or whatever you use):
    - `full`: long edge about **2000 px**, JPG quality ~80 (around 400–800 KB each)
    - `thumbs`: long edge about **700 px**
    - Name them with a number: `1.jpg`, `2.jpg`, `3.jpg` … (same names in both folders)
@@ -65,4 +77,4 @@ GitHub Pages sites should stay under 1 GB. At ~2000 px exports, a night of 80 ph
 ## Keep
 
 - `CNAME` (keeps the luvparty.nl domain working)
-- `photos/full` + `photos/thumbs` (Girly Pop Vol. 1 photos, used by that night's page)
+- `assets/logos/luv-logo-main.png` is the main logo (menu, intro, About). The red `assets/luv-logo.png` is used in the footer and on poster tiles.

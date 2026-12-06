@@ -11,7 +11,7 @@
   const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
   function parseDate(s) { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
   function fmtDate(s) { const d = parseDate(s); return d ? `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}` : ""; }
-  function stampDate(s) { const d = parseDate(s); if (!d) return ""; const p = n => String(n).padStart(2, "0"); return `'${String(d.getFullYear()).slice(2)} ${p(d.getMonth() + 1)} ${p(d.getDate())}`; }
+  function stampDate(s) { const d = parseDate(s); if (!d) return ""; const p = n => String(n).padStart(2, "0"); return `${p(d.getDate())} ${p(d.getMonth() + 1)} ${String(d.getFullYear()).slice(2)}`; }
 
   function photoList(ev) {
     const p = ev && ev.photos;
@@ -42,18 +42,24 @@
   function renderCard(ev, i = 0) {
     const cov = coverOf(ev);
     const n = photoList(ev).length;
-    const media = cov
-      ? `<img src="${esc(cov.thumb)}" alt="" loading="lazy"><span class="stamp">${stampDate(ev.date)}</span>`
-      : `<div class="typo"><span>${esc(ev.title)}</span></div>`;
-    return `<a class="card" href="${eventUrl(ev)}" style="${colorVars(ev.colors)}transition-delay:${(i % 3) * 70}ms" data-tilt data-reveal data-type="${/girly/i.test(ev.id + ev.subtitle) ? "girly" : /club|baron/i.test(ev.venue) ? "club" : "themed"}">
-      ${ev.soldOut ? `<span class="badge">${esc(ev.soldOut)}</span>` : ""}
-      ${n ? `<span class="badge cam">📸 ${n}</span>` : ""}
-      <div class="media">${media}</div>
+    const peek = cov
+      ? `<figure class="peek"><img src="${esc(cov.thumb)}" alt="" loading="lazy"><span class="stamp">${stampDate(ev.date)}</span><figcaption>${esc(ev.title.toLowerCase())}</figcaption></figure>`
+      : "";
+    const art = ev.poster
+      ? `<img class="poster" src="${esc(ev.poster)}" alt="${esc(ev.title)} poster" loading="lazy">`
+      : cov
+        ? `<img class="poster" src="${esc(cov.thumb)}" alt="" loading="lazy">`
+        : `<div class="poster typo"><span>${esc(ev.title)}</span></div>`;
+    return `<a class="card" href="${eventUrl(ev)}" style="${colorVars(ev.colors)}transition-delay:${(i % 3) * 70}ms" data-reveal>
+      <div class="art">
+        ${ev.poster ? peek : ""}
+        ${art}
+        ${ev.soldOut ? `<span class="badge">${esc(ev.soldOut)}</span>` : ""}
+      </div>
       <div class="body">
-        <span class="num">Nº ${esc(ev.edition)} · ${esc(fmtDate(ev.date))}</span>
+        <span class="num">E${esc(ev.edition)} · ${esc(fmtDate(ev.date))}</span>
         <h3>${esc(ev.title)}</h3>
-        <span class="sub">${esc(ev.subtitle || "")}</span>
-        <div class="foot"><span>${esc(ev.venue || "")}</span><span class="go">→</span></div>
+        <div class="foot"><span>${esc(ev.venue || "")}<br><small>${n ? `${n} photos` : "Photos soon"}</small></span><span class="go">→</span></div>
       </div>
     </a>`;
   }
@@ -66,13 +72,16 @@
   nav.className = "nav";
   nav.setAttribute("aria-label", "Main");
   nav.innerHTML = `
-    <a class="brand" href="index.html" aria-label="LUV home"><span class="logo"></span></a>
+    <a class="brand" href="index.html" aria-label="LUV home"><img class="logo-main" src="assets/logos/luv-logo-main.png" alt="LUV"></a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     <ul>
-      <li><a href="index.html#next" ${page === "home" ? "" : ""}>Next up</a></li>
-      <li><a href="events.html" ${page === "events" || page === "event" ? 'aria-current="page"' : ""}>Past nights</a></li>
+      <li><a href="events.html" ${page === "events" || page === "event" ? 'aria-current="page"' : ""}>All events</a></li>
       <li><a href="about.html" ${page === "about" ? 'aria-current="page"' : ""}>About</a></li>
-      <li><a href="${esc(D.instagram)}" target="_blank" rel="noopener">Instagram</a></li>
+      <li class="socials"><button class="soc-btn" aria-expanded="false" aria-haspopup="true">Socials</button>
+        <div class="soc-menu">
+          <a href="${esc(D.instagram)}" target="_blank" rel="noopener">Instagram <small>${esc(D.instagramHandle)}</small></a>
+          ${D.tiktok ? `<a href="${esc(D.tiktok)}" target="_blank" rel="noopener">TikTok <small>${esc(D.tiktokHandle)}</small></a>` : ""}
+        </div></li>
       <li><a class="pill" href="${esc(D.tickets)}" data-tickets>Tickets</a></li>
     </ul>`;
   document.body.prepend(nav);
@@ -84,15 +93,16 @@
   const footer = document.createElement("footer");
   footer.className = "footer";
   footer.innerHTML = `
-    <p class="bigline" data-reveal>Question? Lost N Found? Fell in love? <em>DM us!</em></p>
+    <p class="bigline" data-reveal>Question? Lost N Found? Fell in love? <em>DM or email us!</em></p>
     <div class="cols">
       <div><h4>LUV</h4><ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="events.html">Past nights</a></li>
+        <li><a href="events.html">All events</a></li>
         <li><a href="about.html">About</a></li>
       </ul></div>
       <div><h4>Follow</h4><ul>
         <li><a href="${esc(D.instagram)}" target="_blank" rel="noopener">Instagram ${esc(D.instagramHandle)}</a></li>
+        ${D.tiktok ? `<li><a href="${esc(D.tiktok)}" target="_blank" rel="noopener">TikTok ${esc(D.tiktokHandle)}</a></li>` : ""}
       </ul></div>
       <div><h4>Tickets</h4><ul>
         <li><a href="${esc(D.tickets)}" data-tickets>luv.tickable.nl</a></li>
@@ -114,6 +124,9 @@
     burger.setAttribute("aria-expanded", open);
   });
   $$("ul a", nav).forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+  const soc = $(".socials", nav), socBtn = $(".soc-btn", nav);
+  socBtn.addEventListener("click", e => { e.stopPropagation(); const o = soc.classList.toggle("open"); socBtn.setAttribute("aria-expanded", o); });
+  document.addEventListener("click", e => { if (!e.target.closest(".socials")) { soc.classList.remove("open"); socBtn.setAttribute("aria-expanded", "false"); } });
 
   /* hide nav on scroll down, show on scroll up */
   let lastY = scrollY;
@@ -127,7 +140,7 @@
   /* ---------- intro curtain + page transitions ---------- */
   const curtain = document.createElement("div");
   curtain.className = "curtain";
-  curtain.innerHTML = `<span class="logo"></span>`;
+  curtain.innerHTML = `<img class="logo-main" src="assets/logos/luv-logo-main.png" alt="">`;
   const flash = document.createElement("div");
   flash.className = "flash";
   document.body.append(curtain, flash);
@@ -167,18 +180,6 @@
     $$("[data-reveal], .split-line, .ph", root).forEach(el => io ? io.observe(el) : el.classList.add("in"));
   }
   observe();
-
-  /* ---------- cursor ---------- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
-    const c = document.createElement("div");
-    c.className = "cursor";
-    document.body.append(c);
-    let x = 0, y = 0, cx = 0, cy = 0;
-    addEventListener("mousemove", e => { x = e.clientX; y = e.clientY; c.classList.add("on"); }, { passive: true });
-    document.addEventListener("mouseleave", () => c.classList.remove("on"));
-    document.addEventListener("mouseover", e => c.classList.toggle("big", !!e.target.closest("a, button, .ph, .card")));
-    (function loop() { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); })();
-  }
 
   /* ---------- 3D tilt on cards ---------- */
   if (matchMedia("(hover: hover)").matches && !reduce) {

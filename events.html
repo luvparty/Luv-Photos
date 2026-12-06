@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Past nights · LUV</title>
+<title>All events · LUV</title>
 <meta name="description" content="Every LUV night in Breda, with photos from the night.">
 <meta property="og:title" content="Past nights · LUV">
 <meta property="og:description" content="Every LUV night in Breda, with photos from the night.">
@@ -11,10 +11,11 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta property="og:site_name" content="LUV">
-<meta property="og:image" content="https://luvparty.nl/photos/thumbs/LUV_250326%20(27).jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://luvparty.nl/assets/posters/girly-pop-xxl.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Inter:wght@400;600;700;800&family=Shrikhand&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,900,100,1&family=Inter:wght@400;600;700;800&family=Shrikhand&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="assets/css/luv.css">
 </head>
 <body data-page="events">
@@ -24,19 +25,13 @@
     <div class="sec-head">
       <div>
         <p class="kicker" data-reveal>Previous nights</p>
-        <h1 class="big" style="font-size:clamp(52px,10vw,150px)">
+        <h1 class="big" style="font-size:clamp(34px,5.2vw,76px)">
           <span class="split-line"><span>EVERY NIGHT.</span></span>
-          <span class="split-line"><span style="color:var(--accent)">EVERY PHOTO.</span></span>
+          <span class="split-line"><span>EVERY PHOTO.</span></span>
+          <span class="split-line"><span style="color:var(--accent)">EVERY STORY.</span></span>
         </h1>
       </div>
-      <p data-reveal>Tap a night to read what happened and find yourself in the photos. Save them, post them, tag <b>@luv.nl_</b>.</p>
-    </div>
-    <div class="chips" id="chips" data-reveal>
-      <button class="chip on" data-f="all">All nights</button>
-      <button class="chip" data-f="girly">Girly Pop</button>
-      <button class="chip" data-f="themed">Themed nights</button>
-      <button class="chip" data-f="club">Club nights</button>
-      <button class="chip" data-f="photos">With photos 📸</button>
+      <p data-reveal>Tap a night to read what happened and find yourself in the photos. Save them. Tag us pls x <b>@luv.nl_</b></p>
     </div>
     <div class="cards" id="allCards"></div>
   </section>
@@ -49,16 +44,6 @@
   const K = window.LUVKit, box = K.$("#allCards");
   box.innerHTML = K.past().map(K.renderCard).join("");
   K.observe(box);
-  const cards = K.$$(".card", box);
-  K.$$("#chips .chip").forEach(b => b.addEventListener("click", () => {
-    K.$$("#chips .chip").forEach(x => x.classList.toggle("on", x === b));
-    const f = b.dataset.f;
-    cards.forEach(c => {
-      const show = f === "all" || (f === "photos" ? !!c.querySelector(".cam") : c.dataset.type === f);
-      c.classList.toggle("out", !show);
-      if (show) { c.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in"))); }
-    });
-  }));
 })();
 </script>
 </body>

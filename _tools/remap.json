@@ -1,0 +1,137 @@
+{
+ "girly-pop-xxl": {
+  "count": 87,
+  "map": [
+   [
+    3,
+    "LUV_GIRLYPOPXXL_261126_003.jpg",
+    1
+   ],
+   [
+    74,
+    "LUV_GIRLYPOPXXL_261126_089.jpg",
+    53
+   ],
+   [
+    109,
+    "LUV_GIRLYPOPXXL_261126_144.jpg",
+    83
+   ],
+   [
+    109,
+    "LUV_GIRLYPOPXXL_261126_144.jpg",
+    83
+   ]
+  ]
+ },
+ "naughty-nightmare": {
+  "count": 34,
+  "map": [
+   [
+    31,
+    "SDC10242.jpg",
+    null
+   ],
+   [
+    4,
+    "SDC10215.jpg",
+    null
+   ],
+   [
+    27,
+    "SDC10238.jpg",
+    null
+   ]
+  ]
+ },
+ "meet-me-in-da-club": {
+  "count": 101,
+  "map": [
+   [
+    2,
+    "LUV_MEETMEINDACLUB_140526_02.jpg",
+    2
+   ],
+   [
+    31,
+    "LUV_MEETMEINDACLUB_140526_032.jpg",
+    31
+   ],
+   [
+    61,
+    "LUV_MEETMEINDACLUB_140526_070.jpg",
+    61
+   ]
+  ]
+ },
+ "girly-pop-vol-2": {
+  "count": 70,
+  "map": [
+   [
+    9,
+    "LUV_SINGITLOUDER_220426_18.jpg",
+    9
+   ],
+   [
+    38,
+    "LUV_SINGITLOUDER_220426_74.jpg",
+    38
+   ],
+   [
+    40,
+    "LUV_SINGITLOUDER_220426_76.jpg",
+    40
+   ]
+  ]
+ },
+ "girly-pop-vol-1": {
+  "count": 45,
+  "map": [
+   [
+    5,
+    "LUV_SINGYOURHEARTOUT_250326_05.jpg",
+    5
+   ],
+   [
+    26,
+    "LUV_SINGYOURHEARTOUT_250326_30.jpg",
+    20
+   ],
+   [
+    41,
+    "LUV_SINGYOURHEARTOUT_250326_49.jpg",
+    35
+   ],
+   [
+    4,
+    "LUV_SINGYOURHEARTOUT_250326_04.jpg",
+    4
+   ],
+   [
+    34,
+    "LUV_SINGYOURHEARTOUT_250326_40.jpg",
+    28
+   ]
+  ]
+ },
+ "new-year-same": {
+  "count": 53,
+  "map": [
+   [
+    14,
+    "LUV_NEWYEARSAMESH*T_220126_14.jpg",
+    14
+   ],
+   [
+    13,
+    "LUV_NEWYEARSAMESH*T_220126_13.jpg",
+    13
+   ],
+   [
+    25,
+    "LUV_NEWYEARSAMESH*T_220126_25.jpg",
+    25
+   ]
+  ]
+ }
+}

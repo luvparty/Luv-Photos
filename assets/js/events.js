@@ -12,9 +12,33 @@ window.LUV = {
 
   instagram: "https://www.instagram.com/luv.nl_/",
   instagramHandle: "@luv.nl_",
+  tiktok: "https://www.tiktok.com/@luv.nl_",
+  tiktokHandle: "@luv.nl_",
   tickets: "https://luv.tickable.nl/",
   findTickets: "https://luv.tickable.nl/find-tickets",
   email: "info@luvparty.com",
+
+  /* Shown on the About page. Update when you have the new total. */
+  ticketsSold: "1,000+",
+
+  /* -------------------------------------------------------------------
+     HOME PAGE PHOTOS (the polaroids that swivel round, in this order)
+     Files are in assets/home/. "event" sets the date + handwritten name.
+     ------------------------------------------------------------------- */
+  homePhotos: [
+    { src: "assets/home/1.jpg",  event: "girly-pop-xxl" },
+    { src: "assets/home/4.jpg",  event: "meet-me-in-da-club" },
+    { src: "assets/home/9.jpg",  event: "girly-pop-vol-1" },
+    { src: "assets/home/7.jpg",  event: "new-year-same" },
+    { src: "assets/home/2.jpg",  event: "girly-pop-xxl" },
+    { src: "assets/home/5.jpg",  event: "meet-me-in-da-club" },
+    { src: "assets/home/10.jpg", event: "girly-pop-vol-1" },
+    { src: "assets/home/8.jpg",  event: "new-year-same" },
+    { src: "assets/home/3.jpg",  event: "girly-pop-xxl" },
+    { src: "assets/home/6.jpg",  event: "meet-me-in-da-club" },
+    { src: "assets/home/11.jpg", event: "girly-pop-vol-1" },
+    { src: "assets/home/12.jpg", event: "girly-pop-vol-1" }
+  ],
 
   /* -------------------------------------------------------------------
      NEXT UP
@@ -32,11 +56,11 @@ window.LUV = {
        time: "21:30 – 02:00",
        venue: "Café Hardt, Breda",
        text: "Two or three short lines about the night.",
-       lines: ["LINE ONE.", "LINE TWO.", "LINE THREE."],
+       lines: ["LINE ONE.", "LINE TWO."],          // optional
        ticketUrl: "https://luv.tickable.nl/...",   // the event's Tickable link
        embed: true,                      // true = tickets open inside the site
-       poster: "assets/posters/edition-9.jpg",     // optional, portrait image
-       colors: { bg: "#703C67", ink: "#F3E6D3", accent: "#F0C9A8" }
+       poster: "assets/posters/edition-9.jpg",     // optional
+       colors: { bg: "#703C67", ink: "#F3E6D3", accent: "#F0C9A8" }  // from the poster
      }
      ------------------------------------------------------------------- */
   upcoming: [
@@ -45,25 +69,22 @@ window.LUV = {
       teaser: true,
       edition: "09",
       title: "SOMETHING'S COMING...",
-      text: "New nights for next semester are being planned right now. Dates land on Instagram first. Tell a friend to tell a friend.",
-      lines: ["NEW SEASON.", "NEW NIGHTS.", "SAME LUV."],
-      ticketUrl: "https://luv.tickable.nl/",
-      embed: true,
+      text: "New nights for next semester are being planned right now. Dates are released on Instagram first.",
       colors: { bg: "#B53A2D", ink: "#FFF1E4", accent: "#FFB3C7" }
     }
   ],
 
   /* -------------------------------------------------------------------
-     PREVIOUS NIGHTS (newest first is not needed — the site sorts by date)
+     PREVIOUS NIGHTS (the site sorts them by date)
 
-     photos: where the pictures live and what they are called.
-       full:   folder with the big photos
-       thumbs: folder with small versions (optional — the site uses the
-               big ones if you leave this out, it is just slower)
-       name:   the file name, with {n} where the number goes
-       count:  how many photos (1, 2, 3 ... count)
-       order:  OR a list of numbers if you want your own order
-       cover:  which photo number to use on the home page card
+     poster: the poster image (also sets the look of the page)
+     photos: where the pictures live
+       full / thumbs: folders with big and small versions (1.jpg, 2.jpg ...)
+       count:  how many photos
+       cover:  photo number used on the card and the top of the page
+       picks:  two more photo numbers shown at the top of the page
+     reel: the code from an Instagram reel link
+           instagram.com/reel/THIS-PART/
      ------------------------------------------------------------------- */
   events: [
     {
@@ -75,41 +96,48 @@ window.LUV = {
       time: "22:30 – 04:00",
       venue: "Club Baron, Breda",
       summary: [
-        "Girly Pop moved into the club. Our favourite Café Hardt night, taken to Club Baron and made bigger: pop anthems, hot girl and heartbreak hits, and a night for girls to be girls."
+        "Girly Pop Night got bigger this time. We moved from the café to the club! All your favourite pop songs, heartbreak hits and a night for the girls to HAVE FUN!",
+        "We gave it a touch of LUV too, with draping, our favourite colours, balloons, vinyls and more!"
       ],
-      lines: ["LOUDER THAN EVER.", "THE SONGS YOU SCREAM IN YOUR BATHROOM,", "EVEN LOUDER ON THE DANCEFLOOR."],
-      colors: { bg: "#EE7FB9", ink: "#2A0F2E", accent: "#6B2FA3" },
-      photos: null
+      lines: ["THE SONGS YOU SCREAM IN YOUR BATHROOM,", "EVEN LOUDER ON THE DANCEFLOOR."],
+      colors: { bg: "#BC4AA6", ink: "#FFF0F0", accent: "#FBE0E6" },
+      poster: "assets/posters/girly-pop-xxl.jpg",
+      reel: "Dgcqcz5tOwO",
+      photos: { full: "photos/girly-pop-xxl/full/", thumbs: "photos/girly-pop-xxl/thumbs/", name: "{n}.jpg", count: 87, cover: 1, picks: [53, 83] }
     },
     {
       id: "naughty-nightmare",
       edition: "07",
       title: "NAUGHTY NIGHTMARE",
-      subtitle: "Halloween 2026 · 18+",
+      subtitle: "Halloween 2026",
       date: "2026-10-28",
       time: "21:30 – 02:00",
       venue: "Café Hardt, Breda",
+      soldOut: "SOLD OUT",
       summary: [
-        "Halloween, LUV style. We transformed Café Hardt into a spooky, sexy and chaotic naughty nightmare: costumes a must, one-night-only Halloween drinks, and free blood bags for everyone who arrived early."
+        "Halloween, LUV style. We transformed Café Hardt into a spooky, sexy and chaotic naughty nightmare: one-night-only Halloween drinks, free blood bags for everyone who arrived early, and a huge spider on the wall."
       ],
       lines: ["SEXY COSTUMES.", "SCARY VIBES.", "BAD DECISIONS."],
-      colors: { bg: "#3B1557", ink: "#FFE9D6", accent: "#FF7A1A" },
-      photos: null
+      colors: { bg: "#230D03", ink: "#F5E6D6", accent: "#F47A20" },
+      poster: "assets/posters/naughty-nightmare.jpg",
+      photos: { full: "photos/naughty-nightmare/full/", thumbs: "photos/naughty-nightmare/thumbs/", name: "{n}.jpg", count: 34, cover: 19, picks: [3, 11] }
     },
     {
       id: "rihanna-vs-beyonce",
       edition: "06",
       title: "RIHANNA VS BEYONCÉ",
-      subtitle: "LUV is back",
+      subtitle: "LUV came back after a long summer.",
       date: "2026-10-07",
       time: "21:30 – 02:00",
       venue: "Café Hardt, Breda",
       soldOut: "SOLD OUT",
       summary: [
-        "The first night after the summer break. Rihanna vs Beyoncé and every hot girl hit in between, all wrapped up in a cosy Dutch café. Early tickets went first, then the rest followed."
+        "The first night after the summer break. Rihanna vs Beyoncé and every hot girl hit in between. Sold out and packed. Everyone was sun-kissed.",
+        "We missed the parties, but summer 2026 was one for the books too. So many stories."
       ],
       lines: ["LOUD MUSIC.", "GOOD LOOKS.", "BAD DECISIONS.", "PICK YOUR SIDE."],
-      colors: { bg: "#703C67", ink: "#F3E6D3", accent: "#F0C9A8" },
+      colors: { bg: "#713255", ink: "#F8E6E2", accent: "#EDBBD0" },
+      poster: "assets/posters/rihanna-vs-beyonce.jpg",
       photos: null
     },
     {
@@ -118,13 +146,16 @@ window.LUV = {
       title: "READY 4 SUMMER",
       subtitle: "Summer 2K26 starts here",
       date: "2026-06-10",
+      time: "21:00 – 02:00",
       venue: "Café Hardt, Breda",
       soldOut: "SOLD OUT",
       summary: [
-        "The last night before the summer break. Pool inflatables, airport-style wall quotes and a café ready for take-off. We released extra tickets because you asked, and it still sold out."
+        "The last night before the summer break. Pool inflatables, ice lollies and a party because you asked. We only did this for you.",
+        "We released extra tickets, and it still sold out."
       ],
       lines: ["FINAL BOARDING CALL", "FOR BAD DECISIONS."],
-      colors: { bg: "#FFC93C", ink: "#4A1A00", accent: "#FF5A1F" },
+      colors: { bg: "#CE482E", ink: "#FFF3E6", accent: "#FFE11A" },
+      poster: "assets/posters/ready-4-summer.jpg",
       photos: null
     },
     {
@@ -136,11 +167,13 @@ window.LUV = {
       time: "22:30 – 04:00",
       venue: "Club Baron, Breda",
       summary: [
-        "LUV's first night in a real club. One big blowout before the summer: international DJs all night long, Euro pop, 2000s throwbacks, Spanish hits, reggaeton, R&B and hip hop."
+        "LUV left the café and went clubbing. Something we don't do enough, or properly.",
+        "One big blowout before the summer: international DJs all night long, Euro pop, 2000s throwbacks, Spanish hits, reggaeton, R&B and hip hop."
       ],
       lines: ["THE MUSIC YOU WANT.", "THE DRINKS YOU NEED.", "THE PEOPLE YOU MEET."],
-      colors: { bg: "#782C56", ink: "#FBE3D6", accent: "#E8916F" },
-      photos: null
+      colors: { bg: "#742041", ink: "#FFFFFF", accent: "#F3C6D6" },
+      poster: "assets/posters/meet-me-in-da-club.jpg",
+      photos: { full: "photos/meet-me-in-da-club/full/", thumbs: "photos/meet-me-in-da-club/thumbs/", name: "{n}.jpg", count: 101, cover: 2, picks: [31, 61] }
     },
     {
       id: "girly-pop-vol-2",
@@ -148,14 +181,17 @@ window.LUV = {
       title: "SING IT LOUDER",
       subtitle: "Girly Pop Vol. 2",
       date: "2026-04-22",
+      time: "21:00 – 02:00",
       venue: "Café Hardt, Breda",
       soldOut: "SOLD OUT",
       summary: [
-        "Girly Pop came back, and we sang it louder than before, just the way LUV likes it. Same café, more besties, every lyric screamed a little harder."
+        "Girly Pop came back, and we sang it louder than before, just the way LUV likes it. Same café, more besties, every lyric screamed a little harder.",
+        "It was insanely packed."
       ],
       lines: ["SING IT LOUD.", "DANCE LIKE CRAZY.", "LOVE THE MOMENT."],
-      colors: { bg: "#F7B6CE", ink: "#4A0E2B", accent: "#C2185B" },
-      photos: null
+      colors: { bg: "#BB3E71", ink: "#FFF0EA", accent: "#FBD7D0" },
+      poster: "assets/posters/girly-pop-vol-2.jpg",
+      photos: { full: "photos/girly-pop-vol-2/full/", thumbs: "photos/girly-pop-vol-2/thumbs/", name: "{n}.jpg", count: 70, cover: 9, picks: [38, 40] }
     },
     {
       id: "girly-pop-vol-1",
@@ -167,22 +203,13 @@ window.LUV = {
       venue: "Café Hardt, Breda",
       soldOut: "SOLD OUT 10 DAYS EARLY",
       summary: [
-        "The very first Girly Pop Night. Pop anthems, heartbreak hits and main character energy in a cosy Dutch café full of balloons, artist posters and lyrics on the TVs.",
+        "The very first Girly Pop Night. Pop anthems, heartbreak hits and girly energy in a cosy Dutch café full of balloons, artist posters and lyrics on the TVs.",
         "Wild, fun, girly and chaotic. It sold out 10 days early."
       ],
       lines: ["YOU'RE YOUNG ONCE.", "SING YOUR HEART OUT ON A WEDNESDAY.", "TALK ABOUT IT, HUNGOVER, ON THURSDAY!"],
-      colors: { bg: "#B5202B", ink: "#FFE6E1", accent: "#FF9EC0" },
-      photos: {
-        full: "photos/full/",
-        thumbs: "photos/thumbs/",
-        name: "LUV_250326 ({n}).jpg",
-        order: [27, 33, 25, 26, 5, 10, 2, 13, 14, 15, 16, 18, 19,
-                28, 29, 30, 31, 32, 34, 35, 36, 53, 47, 48, 49, 50, 51, 52,
-                54, 55, 56, 57, 58, 59, 60, 6, 61, 62, 45, 46, 44, 43, 42,
-                41, 40, 39, 38, 37, 22, 21, 20, 7, 17, 8, 1, 3, 4],
-        cover: 27,
-        zip: "" // optional: a link to one .zip with every photo
-      }
+      colors: { bg: "#C05478", ink: "#FFF0E8", accent: "#FFE0E3" },
+      poster: "assets/posters/girly-pop-vol-1.jpg",
+      photos: { full: "photos/girly-pop-vol-1/full/", thumbs: "photos/girly-pop-vol-1/thumbs/", name: "{n}.jpg", count: 45, cover: 5, picks: [20, 35] }
     },
     {
       id: "new-year-same",
@@ -190,13 +217,15 @@ window.LUV = {
       title: "NEW YEAR SAME SH*T",
       subtitle: "International party · Where it started",
       date: "2026-01-22",
-      venue: "Café Bruxxels, Breda",
+      time: "22:00 – 04:00",
+      venue: "Café Bruxelles, Breda",
       summary: [
-        "The first LUV party ever. A big international night at Café Bruxxels to open 2026, for everyone who chose Breda."
+        "The first LUV party ever. A big international night at Café Bruxelles to open 2026, for everyone who chose Breda."
       ],
       lines: ["PARTY ON A THURSDAY!", "TALK ABOUT IT ON FRIDAY!"],
-      colors: { bg: "#D9343F", ink: "#FFE3EA", accent: "#FFB0CB" },
-      photos: null
+      colors: { bg: "#B43A2C", ink: "#FFF1E4", accent: "#F8D3C3" },
+      poster: "assets/posters/new-year-same.jpg",
+      photos: { full: "photos/new-year-same/full/", thumbs: "photos/new-year-same/thumbs/", name: "{n}.jpg", count: 53, cover: 14, picks: [13, 25] }
     }
   ],
 
@@ -206,7 +235,6 @@ window.LUV = {
     "SING IT LOUD",
     "DANCE LIKE CRAZY",
     "LOVE THE MOMENT",
-    "PHOTO EVIDENCE MAY BE USED AGAINST YOU TOMORROW",
     "TOO CUTE TO STAY HOME",
     "YOU WILL NEVER BE THIS YOUNG AND HOT AGAIN",
     "WE LUV YOU XO"
