@@ -8,7 +8,7 @@
   const hero = $("#evHero"), gal = $("#photos"), navBox = $("#evNav");
 
   if (!ev) {
-    hero.innerHTML = `<div><p class="kicker">Lost N Found?</p><h1>We can't find that night.</h1><a class="btn solid" href="events.html">See all nights <span class="arrow">↗</span></a></div>`;
+    hero.innerHTML = `<div><p class="kicker">Lost N Found?</p><h1>We can't find that night.</h1><a class="btn solid" href="events.html">See all nights</a></div>`;
     gal.remove();
     return;
   }
@@ -46,7 +46,7 @@
     <span class="ed" aria-hidden="true">${esc(ev.edition)}</span>
     ${ev.soldOut ? `<span class="sold">${esc(ev.soldOut)}</span>` : ""}
     <div style="position:relative;z-index:2">
-      <p class="kicker" data-reveal><a href="events.html" style="text-decoration:none">← All events</a> &nbsp;·&nbsp; E${esc(ev.edition)}</p>
+      <p class="kicker" data-reveal><a href="events.html" style="text-decoration:none">All events</a> &nbsp;·&nbsp; E${esc(ev.edition)}</p>
       <h1>${ev.title.split(" ").map(w => `<span class="split-line" style="display:inline-block;margin-right:.2em"><span>${esc(w)}</span></span>`).join("")}</h1>
       ${ev.subtitle ? `<p class="subt" data-reveal>${esc(ev.subtitle)}</p>` : ""}
       <div class="meta" data-reveal>
@@ -56,7 +56,7 @@
       </div>
       <div class="summary" data-reveal>${(ev.summary || []).map(p => `<p>${esc(p)}</p>`).join("")}</div>
       ${ev.lines ? `<div class="lines" data-reveal>${ev.lines.map(esc).join("<br>")}</div>` : ""}
-      ${photos.length ? `<p data-reveal style="margin-top:30px"><a class="btn" href="#photos" style="border-color:currentColor">See the ${photos.length} photos ↓</a></p>` : ""}
+      ${photos.length ? `<p data-reveal style="margin-top:30px"><a class="btn" href="#photos" style="border-color:currentColor">See the ${photos.length} photos</a></p>` : ""}
     </div>
     <div class="stack" data-reveal="pop">${stack}</div>`;
 
@@ -76,7 +76,7 @@
     reel.style.paddingBottom = "0";
     reel.innerHTML = `<div class="reel">
         <div><p class="kicker" data-reveal>The reel</p><h2 class="big" data-reveal>WATCH THE NIGHT.</h2>
-        <p data-reveal><a class="btn" href="https://www.instagram.com/reel/${encodeURIComponent(ev.reel)}/" target="_blank" rel="noopener">Open on Instagram ↗</a></p></div>
+        <p data-reveal><a class="btn" href="https://www.instagram.com/reel/${encodeURIComponent(ev.reel)}/" target="_blank" rel="noopener">Open on Instagram</a></p></div>
         <div class="frame" data-reveal="pop"><iframe src="https://www.instagram.com/reel/${encodeURIComponent(ev.reel)}/embed/" title="${esc(ev.title)} reel" loading="lazy" allowtransparency="true" allow="encrypted-media; picture-in-picture" scrolling="no"></iframe></div>
       </div>`;
     gal.before(reel);
@@ -87,7 +87,7 @@
     gal.innerHTML = `<div class="empty-gal" data-reveal>
       <b>Photos dropping soon.</b>
       <p style="max-width:30em;margin:0 auto 22px">The photos from this night are on their way. Follow us so you see them first.</p>
-      <a class="btn" href="${esc(D.instagram)}" target="_blank" rel="noopener">${esc(D.instagramHandle)} ↗</a>
+      <a class="btn" href="${esc(D.instagram)}" target="_blank" rel="noopener">${esc(D.instagramHandle)}</a>
     </div>`;
   } else {
     gal.innerHTML = `
@@ -102,7 +102,7 @@
       <div class="masonry" id="grid">
         ${photos.map((p, i) => `<figure class="ph" data-i="${i}" style="transition-delay:${(i % 4) * 60}ms">
             <img src="${esc(p.thumb)}" alt="Photo ${i + 1} from ${esc(ev.title)}" loading="lazy" decoding="async">
-            <button class="dl" aria-label="Save photo ${i + 1}" data-dl="${i}">↓</button>
+            <button class="dl" aria-label="Save photo ${i + 1}" data-dl="${i}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <span class="check" aria-hidden="true">✓</span>
           </figure>`).join("")}
       </div>`;
@@ -123,8 +123,8 @@
   const idx = all.indexOf(ev);
   const newer = all[idx - 1], older = all[idx + 1];
   navBox.innerHTML =
-    (older ? `<a href="${eventUrl(older)}" style="${colorVars(older.colors)}" data-reveal><span class="kicker">← Night before</span><b>${esc(older.title)}</b></a>` : `<span></span>`) +
-    (newer ? `<a class="next-ev" href="${eventUrl(newer)}" style="${colorVars(newer.colors)}" data-reveal><span class="kicker">Night after →</span><b>${esc(newer.title)}</b></a>` : `<a class="next-ev" href="index.html#next" style="${colorVars(D.upcoming[0] && D.upcoming[0].colors)}" data-reveal><span class="kicker">What's next →</span><b>${esc(D.upcoming[0] ? D.upcoming[0].title : "Next up")}</b></a>`);
+    (older ? `<a href="${eventUrl(older)}" style="${colorVars(older.colors)}" data-reveal><span class="kicker">Night before</span><b>${esc(older.title)}</b></a>` : `<span></span>`) +
+    (newer ? `<a class="next-ev" href="${eventUrl(newer)}" style="${colorVars(newer.colors)}" data-reveal><span class="kicker">Night after</span><b>${esc(newer.title)}</b></a>` : `<a class="next-ev" href="index.html#next" style="${colorVars(D.upcoming[0] && D.upcoming[0].colors)}" data-reveal><span class="kicker">What's next</span><b>${esc(D.upcoming[0] ? D.upcoming[0].title : "Next up")}</b></a>`);
 
   observe(document);
   if (!photos.length) return;
@@ -251,14 +251,14 @@
     <div class="lb-top">
       <span class="count"></span>
       <div class="acts">
-        <button class="save">Save ↓</button>
+        <button class="save">Save</button>
         <button class="close" aria-label="Close">✕</button>
       </div>
     </div>
     <div class="lb-stage">
       <div class="lb-track">${photos.map(() => `<div class="lb-slide"><img alt=""></div>`).join("")}</div>
-      <button class="lb-arrow prev" aria-label="Previous">←</button>
-      <button class="lb-arrow next" aria-label="Next">→</button>
+      <button class="lb-arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="lb-arrow next" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="lb-strip">${photos.map((p, i) => `<img data-src="${esc(p.thumb)}" data-i="${i}" alt="">`).join("")}</div>`;
   document.body.append(lb);

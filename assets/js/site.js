@@ -59,7 +59,7 @@
       <div class="body">
         <span class="num">E${esc(ev.edition)} · ${esc(fmtDate(ev.date))}</span>
         <h3>${esc(ev.title)}</h3>
-        <div class="foot"><span>${esc(ev.venue || "")}<br><small>${n ? `${n} photos` : "Photos soon"}</small></span><span class="go">→</span></div>
+        <div class="foot"><span>${esc(ev.venue || "")}<br><small>${n ? `${n} photos` : "Photos soon"}</small></span></div>
       </div>
     </a>`;
   }
@@ -221,7 +221,7 @@
         <div class="panel" role="dialog" aria-modal="true" aria-label="Tickets">
           <header><b></b><button class="x" aria-label="Close">✕</button></header>
           <iframe title="Tickets" loading="lazy" allow="payment"></iframe>
-          <footer>Not loading? <a target="_blank" rel="noopener">Open tickets in a new tab ↗</a></footer>
+          <footer>Not loading? <a target="_blank" rel="noopener">Open tickets in a new tab</a></footer>
         </div>`;
       document.body.append(sheet);
       const close = () => { sheet.classList.remove("open"); document.documentElement.style.overflow = ""; };

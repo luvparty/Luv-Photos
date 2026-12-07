@@ -93,8 +93,8 @@
           ${ev.text ? `<p style="max-width:32em;font-size:18px">${esc(ev.text)}</p>` : ""}
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
             ${ev.teaser
-              ? `<a class="btn solid" href="${esc(D.instagram)}" target="_blank" rel="noopener">Follow <span class="arrow">↗</span></a>`
-              : `<a class="btn solid" href="${esc(ev.ticketUrl || D.tickets)}" data-tickets data-title="${esc(ev.title)}" data-embed="${ev.embed === false ? "false" : "true"}">Get tickets <span class="arrow">↗</span></a>
+              ? `<a class="btn solid" href="${esc(D.instagram)}" target="_blank" rel="noopener">Follow</a>`
+              : `<a class="btn solid" href="${esc(ev.ticketUrl || D.tickets)}" data-tickets data-title="${esc(ev.title)}" data-embed="${ev.embed === false ? "false" : "true"}">Get tickets</a>
             <a class="btn" href="${esc(D.instagram)}" target="_blank" rel="noopener">More on Instagram</a>`}
           </div>
         </div>

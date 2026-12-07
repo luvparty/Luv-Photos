@@ -280,7 +280,7 @@ body::after {
 .marquee .track { display: inline-flex; animation: slide 38s linear infinite; }
 .marquee.alt .track { animation-direction: reverse; animation-duration: 44s; }
 .marquee span { font-family: var(--display); font-size: clamp(18px, 2.2vw, 28px); padding: 0 22px; display: inline-flex; align-items: center; gap: 44px; }
-.marquee span::after { content: "♥"; font-family: var(--sans); font-size: .7em; }
+.marquee span::after { content: "\2665\FE0E"; font-family: var(--sans); font-size: .7em; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ---------- Next up card ---------- */
@@ -681,3 +681,6 @@ body::after {
   .nav:not(.x) ul { pointer-events: none; }
   .menu-open .nav ul { pointer-events: auto; }
 }
+
+.lb-arrow { display: grid; place-items: center; }
+.lb-arrow svg, .ph .dl svg { display: block; }
