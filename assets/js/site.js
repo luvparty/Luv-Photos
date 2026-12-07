@@ -119,11 +119,16 @@
 
   /* mobile menu */
   const burger = $(".burger", nav);
-  burger.addEventListener("click", () => {
-    const open = document.body.classList.toggle("menu-open");
+  // mobile menu: open full screen wherever you are on the page, and stop the page scrolling behind it
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", open);
-  });
-  $$("ul a", nav).forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) nav.classList.remove("hide");
+  }
+  burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  $$("ul a", nav).forEach(a => a.addEventListener("click", () => setMenu(false)));
   const soc = $(".socials", nav), socBtn = $(".soc-btn", nav);
   socBtn.addEventListener("click", e => { e.stopPropagation(); const o = soc.classList.toggle("open"); socBtn.setAttribute("aria-expanded", o); });
   document.addEventListener("click", e => { if (!e.target.closest(".socials")) { soc.classList.remove("open"); socBtn.setAttribute("aria-expanded", "false"); } });

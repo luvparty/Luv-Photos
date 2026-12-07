@@ -97,7 +97,6 @@
         </div>
         <div class="tools" data-reveal>
           <button class="btn" id="selBtn">Select photos</button>
-          ${ev.photos.zip ? `<a class="btn solid" href="${esc(ev.photos.zip)}" download>Download all ↓</a>` : `<button class="btn solid" id="allBtn">Download all ↓</button>`}
         </div>
       </div>
       <div class="masonry" id="grid">
@@ -226,11 +225,6 @@
   selBtn.addEventListener("click", () => setSelecting(!grid.classList.contains("selecting")));
   $("#selCancel", bar).addEventListener("click", () => setSelecting(false));
   $("#selSave", bar).addEventListener("click", () => saveMany([...picked].sort((a, b) => a - b).map(i => photos[i])));
-  const allBtn = $("#allBtn");
-  if (allBtn) allBtn.addEventListener("click", () => {
-    if (photos.length > 40 && !confirm(`Download all ${photos.length} photos as one zip? It's a big file, best on wifi.`)) return;
-    saveMany(photos);
-  });
 
   grid.addEventListener("click", e => {
     const dl = e.target.closest("[data-dl]");

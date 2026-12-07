@@ -103,7 +103,7 @@ window.LUV = {
       colors: { bg: "#BC4AA6", ink: "#FFF0F0", accent: "#FBE0E6" },
       poster: "assets/posters/girly-pop-xxl.jpg",
       reel: "Dgcqcz5tOwO",
-      photos: { full: "photos/girly-pop-xxl/full/", thumbs: "photos/girly-pop-xxl/thumbs/", name: "{n}.jpg", count: 87, cover: 1, picks: [53, 83] }
+      photos: { full: "photos/girly-pop-xxl/full/", thumbs: "photos/girly-pop-xxl/thumbs/", name: "{n}.jpg", count: 69, cover: 1, picks: [11, 19] }
     },
     {
       id: "naughty-nightmare",
@@ -120,7 +120,7 @@ window.LUV = {
       lines: ["SEXY COSTUMES.", "SCARY VIBES.", "BAD DECISIONS."],
       colors: { bg: "#230D03", ink: "#F5E6D6", accent: "#F47A20" },
       poster: "assets/posters/naughty-nightmare.jpg",
-      photos: { full: "photos/naughty-nightmare/full/", thumbs: "photos/naughty-nightmare/thumbs/", name: "{n}.jpg", count: 34, cover: 19, picks: [3, 11] }
+      photos: { full: "photos/naughty-nightmare/full/", thumbs: "photos/naughty-nightmare/thumbs/", name: "{n}.jpg", count: 31, cover: 1, picks: [8, 12] }
     },
     {
       id: "rihanna-vs-beyonce",
@@ -173,7 +173,7 @@ window.LUV = {
       lines: ["THE MUSIC YOU WANT.", "THE DRINKS YOU NEED.", "THE PEOPLE YOU MEET."],
       colors: { bg: "#742041", ink: "#FFFFFF", accent: "#F3C6D6" },
       poster: "assets/posters/meet-me-in-da-club.jpg",
-      photos: { full: "photos/meet-me-in-da-club/full/", thumbs: "photos/meet-me-in-da-club/thumbs/", name: "{n}.jpg", count: 101, cover: 2, picks: [31, 61] }
+      photos: { full: "photos/meet-me-in-da-club/full/", thumbs: "photos/meet-me-in-da-club/thumbs/", name: "{n}.jpg", count: 78, cover: 1, picks: [34, 21] }
     },
     {
       id: "girly-pop-vol-2",
@@ -191,7 +191,7 @@ window.LUV = {
       lines: ["SING IT LOUD.", "DANCE LIKE CRAZY.", "LOVE THE MOMENT."],
       colors: { bg: "#BB3E71", ink: "#FFF0EA", accent: "#FBD7D0" },
       poster: "assets/posters/girly-pop-vol-2.jpg",
-      photos: { full: "photos/girly-pop-vol-2/full/", thumbs: "photos/girly-pop-vol-2/thumbs/", name: "{n}.jpg", count: 70, cover: 9, picks: [38, 40] }
+      photos: { full: "photos/girly-pop-vol-2/full/", thumbs: "photos/girly-pop-vol-2/thumbs/", name: "{n}.jpg", count: 55, cover: 1, picks: [45, 20] }
     },
     {
       id: "girly-pop-vol-1",
@@ -209,7 +209,7 @@ window.LUV = {
       lines: ["YOU'RE YOUNG ONCE.", "SING YOUR HEART OUT ON A WEDNESDAY.", "TALK ABOUT IT, HUNGOVER, ON THURSDAY!"],
       colors: { bg: "#C05478", ink: "#FFF0E8", accent: "#FFE0E3" },
       poster: "assets/posters/girly-pop-vol-1.jpg",
-      photos: { full: "photos/girly-pop-vol-1/full/", thumbs: "photos/girly-pop-vol-1/thumbs/", name: "{n}.jpg", count: 45, cover: 5, picks: [20, 35] }
+      photos: { full: "photos/girly-pop-vol-1/full/", thumbs: "photos/girly-pop-vol-1/thumbs/", name: "{n}.jpg", count: 39, cover: 1, picks: [18, 31] }
     },
     {
       id: "new-year-same",
@@ -225,7 +225,7 @@ window.LUV = {
       lines: ["PARTY ON A THURSDAY!", "TALK ABOUT IT ON FRIDAY!"],
       colors: { bg: "#B43A2C", ink: "#FFF1E4", accent: "#F8D3C3" },
       poster: "assets/posters/new-year-same.jpg",
-      photos: { full: "photos/new-year-same/full/", thumbs: "photos/new-year-same/thumbs/", name: "{n}.jpg", count: 53, cover: 14, picks: [13, 25] }
+      photos: { full: "photos/new-year-same/full/", thumbs: "photos/new-year-same/thumbs/", name: "{n}.jpg", count: 51, cover: 1, picks: [42, 28] }
     }
   ],
 

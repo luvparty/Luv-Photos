@@ -672,3 +672,12 @@ body::after {
 .footer ul a, .footer ul span { font-size: 15px !important; }
 .footer .giant { width: 150px; margin: 0; }
 .footer .legal { margin-top: 14px; font-size: 12px; }
+
+/* mobile menu: when open, the bar must not blur/move (that squeezed the menu into the bar when scrolled) */
+@media (max-width: 760px) {
+  .menu-open .nav { transform: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
+  .nav ul { height: 100vh; height: 100dvh; }
+  .menu-open .nav ul { pointer-events: auto; }
+  .nav:not(.x) ul { pointer-events: none; }
+  .menu-open .nav ul { pointer-events: auto; }
+}
