@@ -69,7 +69,7 @@ window.LUV = {
       teaser: true,
       edition: "09",
       title: "SOMETHING'S COMING...",
-      text: "New nights for next semester are being planned right now. Dates are released on Instagram first.",
+      text: "New nights and events are being planned right now. Dates are released on Instagram first.",
       colors: { bg: "#B53A2D", ink: "#FFF1E4", accent: "#FFB3C7" }
     }
   ],
