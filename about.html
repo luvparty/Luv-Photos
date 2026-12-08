@@ -123,9 +123,9 @@
   const fl = K.$("#floaters");
   fl.innerHTML = pool.slice(0, 4).map((p, i) => `<figure class="floater" style="left:${spots[i][0]}%;top:${spots[i][1]}%;transform:rotate(${spots[i][2]}deg)"><img src="${K.esc(p.thumb)}" alt=""><span class="stamp">${K.stampDate(p.date)}</span></figure>`).join("");
   if (innerWidth < 760) { fl.style.opacity = ".9"; spots[0] = [64, 8, -8]; spots[1] = [40, 3, 6]; K.$$(".floater", fl).forEach((im, i) => { if (spots[i]) { im.style.left = spots[i][0] + "%"; im.style.top = spots[i][1] + "%"; } }); }
-  if (!K.reduce) addEventListener("scroll", () => {
+  if (!K.reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) addEventListener("scroll", () => requestAnimationFrame(() => {
     K.$$(".floater", fl).forEach((im, i) => { im.style.transform = `translateY(${-scrollY * (.15 + i * .08)}px) rotate(${spots[i][2] + scrollY * .01 * (i % 2 ? 1 : -1)}deg)`; });
-  }, { passive: true });
+  }), { passive: true });
   K.$("#aboutCollage2").innerHTML = pool.slice(4, 6).map(p => `<img src="${K.esc(p.thumb)}" alt="" loading="lazy">`).join("");
   K.$$(".night-pic").forEach(f => { const ev = K.findEvent(f.dataset.event); if (ev) { f.querySelector(".stamp").textContent = K.stampDate(ev.date); f.querySelector("figcaption").textContent = ev.title.toLowerCase(); } });
   K.observe(document);

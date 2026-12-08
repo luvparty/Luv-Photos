@@ -43,10 +43,10 @@
     const cov = coverOf(ev);
     const n = photoList(ev).length;
     const peek = cov
-      ? `<figure class="peek"><img src="${esc(cov.thumb)}" alt="" loading="lazy"><span class="stamp">${stampDate(ev.date)}</span><figcaption>${esc(ev.title.toLowerCase())}</figcaption></figure>`
+      ? `<figure class="peek"><img src="${esc(cov.thumb)}" alt="" loading="lazy" decoding="async"><span class="stamp">${stampDate(ev.date)}</span><figcaption>${esc(ev.title.toLowerCase())}</figcaption></figure>`
       : "";
     const art = ev.poster
-      ? `<img class="poster" src="${esc(ev.poster)}" alt="${esc(ev.title)} poster" loading="lazy">`
+      ? `<img class="poster" src="${esc(ev.poster.replace("/posters/", "/posters/sm/"))}" onerror="this.onerror=null;this.src='${esc(ev.poster)}'" alt="${esc(ev.title)} poster" loading="lazy" decoding="async">`
       : cov
         ? `<img class="poster" src="${esc(cov.thumb)}" alt="" loading="lazy">`
         : `<div class="poster typo"><span>${esc(ev.title)}</span></div>`;

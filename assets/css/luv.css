@@ -695,3 +695,20 @@ body::after {
 .reel .frame { overflow: hidden; }
 .reel iframe { width: 1px; min-width: 100%; max-width: 100%; }
 .ev-hero, .section { max-width: 100vw; }
+
+/* ---------- smoother scrolling ---------- */
+/* grain: same look, but one still layer the size of the screen (it used to be 4x the screen and redrawn constantly) */
+body::after { inset: 0; animation: none; will-change: auto; }
+@media (hover: none), (pointer: coarse) {
+  /* phones: a solid bar instead of a live blur behind the menu */
+  .nav.scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 94%, transparent); }
+  .prints { transition: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  /* lighter shadows on phones: same look, much less work while scrolling */
+  .card, .card .poster, .card .peek, .print, .night-pic, .floater, .next, .ev-nav a { box-shadow: 0 8px 18px -10px rgba(40,0,10,.45); }
+  .card:hover, .card:hover .poster, .card:hover .peek { transform: none; }
+  .ph img { transition: none; }
+  [data-reveal] { transition-duration: .6s, .7s; }
+}

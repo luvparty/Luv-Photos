@@ -22,7 +22,7 @@
   if (picks.length) {
     const three = picks.slice(0, 3);
     prints.innerHTML = three.map((p, i) => `
-      <figure class="print s${i}"><img src="${esc(p.thumb)}" alt=""><span class="stamp">${stampDate(p.ev.date)}</span><figcaption>${esc(p.ev.title.toLowerCase())}</figcaption></figure>`).join("");
+      <figure class="print s${i}"><img src="${esc(p.thumb)}" alt="" decoding="async"><span class="stamp">${stampDate(p.ev.date)}</span><figcaption>${esc(p.ev.title.toLowerCase())}</figcaption></figure>`).join("");
     const cards = [...prints.querySelectorAll(".print")];
     let slots = [0, 1, 2];          // slot of each card: 0 back-left, 1 back-right, 2 front
     let next = 3;
@@ -53,8 +53,8 @@
       }
     }, 3400);
 
-    // the whole stack drifts a little with the mouse and scroll
-    if (!K.reduce) {
+    // the whole stack drifts a little with the mouse and scroll (computers only, keeps phone scrolling smooth)
+    if (!K.reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
       let mx = 0, my = 0;
       const apply = () => {
         const sc = Math.min(scrollY, 900) / 900;
