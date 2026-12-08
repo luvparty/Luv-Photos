@@ -684,3 +684,14 @@ body::after {
 
 .lb-arrow { display: grid; place-items: center; }
 .lb-arrow svg, .ph .dl svg { display: block; }
+
+/* titles: give slanted letters and their shadow room inside the slide-up mask */
+.split-line { padding: .08em .2em .16em .06em; margin: -.08em -.2em -.16em -.06em; }
+.ev-hero h1 .split-line { margin: -.08em .02em -.16em -.06em; }
+.ev-hero h1 { line-height: 1; text-shadow: 3px 3px 0 color-mix(in srgb, var(--fg) 25%, transparent); }
+
+/* iPhone: stop the Instagram reel from stretching the page wider than the screen */
+.reel, .reel > * { min-width: 0; max-width: 100%; }
+.reel .frame { overflow: hidden; }
+.reel iframe { width: 1px; min-width: 100%; max-width: 100%; }
+.ev-hero, .section { max-width: 100vw; }

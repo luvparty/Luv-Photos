@@ -47,7 +47,7 @@
     ${ev.soldOut ? `<span class="sold">${esc(ev.soldOut)}</span>` : ""}
     <div style="position:relative;z-index:2">
       <p class="kicker" data-reveal><a href="events.html" style="text-decoration:none">All events</a> &nbsp;·&nbsp; E${esc(ev.edition)}</p>
-      <h1>${ev.title.split(" ").map(w => `<span class="split-line" style="display:inline-block;margin-right:.2em"><span>${esc(w)}</span></span>`).join("")}</h1>
+      <h1>${ev.title.split(" ").map(w => `<span class="split-line" style="display:inline-block"><span>${esc(w)}</span></span>`).join("")}</h1>
       ${ev.subtitle ? `<p class="subt" data-reveal>${esc(ev.subtitle)}</p>` : ""}
       <div class="meta" data-reveal>
         ${ev.date ? `<span>🗓️ ${esc(fmtDate(ev.date))}</span>` : ""}
