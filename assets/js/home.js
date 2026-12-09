@@ -90,7 +90,8 @@
           <h3 class="display">${esc(ev.title)}</h3>
           ${meta}
           ${ev.lines ? `<div class="lines">${ev.lines.map(esc).join("<br>")}</div>` : ""}
-          ${ev.text ? `<p style="max-width:32em;font-size:18px">${esc(ev.text)}</p>` : ""}
+          ${[].concat(ev.text || []).map(t => `<p style="max-width:34em;font-size:16px;margin:0 0 10px">${esc(t)}</p>`).join("")}
+          ${ev.small ? `<p class="kicker" style="margin-top:16px;opacity:.85">${esc(ev.small)}</p>` : ""}
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
             ${ev.teaser
               ? `<a class="btn solid" href="${esc(D.instagram)}" target="_blank" rel="noopener">Follow</a>`

@@ -14,7 +14,7 @@ window.LUV = {
   instagramHandle: "@luv.nl_",
   tiktok: "https://www.tiktok.com/@luv.nl_",
   tiktokHandle: "@luv.nl_",
-  tickets: "https://luv.tickable.nl/",
+  tickets: "https://luv.tickable.nl/tickets",
   findTickets: "https://luv.tickable.nl/find-tickets",
   email: "info@luvparty.com",
 
@@ -65,13 +65,34 @@ window.LUV = {
      ------------------------------------------------------------------- */
   upcoming: [
     {
-      id: "edition-9",
-      teaser: true,
+      id: "ciao-2026",
       edition: "09",
+      title: "CIAO 2026",
+      subtitle: "One last party to say bye",
+      date: "2026-12-15",
+      time: "21:30 – 02:00",
+      venue: "Café Hardt, Breda",
+      lines: ["ONE MORE NIGHT OUT.", "ONE LAST BAD DECISION", "BEFORE THE YEAR ENDS."],
+      text: [
+        "One last party. We want to say bye to 2026. It's last minute, spontaneous and it needs you. Tell your friends.",
+        "Drink deals for the goodbyes. People you'll miss over Christmas.",
+        "We neeeeeed to sell out in 48 hours to make it happen. No sell out = no party = full refund. No risk. Only FOMO. Are you in?"
+      ],
+      small: "18+ | VERY LIMITED TICKETS | FULL = FULL | BRING UR ID!!",
+      ticketUrl: "https://luv.tickable.nl/tickets",
+      embed: true,
+      poster: "assets/posters/ciao-2026.jpg",
+      colors: { bg: "#93324A", ink: "#FCEBDD", accent: "#F2D26B" }
+    }
+
+    /* When no date is announced, use a teaser instead:
+    {
+      id: "edition-10", teaser: true, edition: "10",
       title: "SOMETHING'S COMING...",
       text: "New nights and events are being planned right now. Dates are released on Instagram first.",
       colors: { bg: "#B53A2D", ink: "#FFF1E4", accent: "#FFB3C7" }
     }
+    */
   ],
 
   /* -------------------------------------------------------------------
